@@ -1,0 +1,133 @@
+$ terraform fmt -check && terraform validate
+Success! The configuration is valid.
+
+$ terraform plan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_transcribe_vocabulary.aws_terms will be created
+  + resource "aws_transcribe_vocabulary" "aws_terms" {
+      + arn                 = (known after apply)
+      + download_uri        = (known after apply)
+      + id                  = (known after apply)
+      + language_code       = "en-US"
+      + phrases             = [
+          + "Amazon-Web-Services",
+          + "EC-two-instances",
+          + "Lambda-functions",
+          + "S-three-buckets",
+          + "CloudWatch-logs",
+          + "Auto-Scaling-Groups",
+          + "Elastic-Load-Balancer",
+          + "RDS-database",
+          + "VPC-subnets",
+          + "IAM-roles",
+        ]
+      + tags                = {
+          + "Name"    = "transcribe-chardon-aws-vocabulary"
+          + "Project" = "transcribe-chardon"
+          + "Purpose" = "aws-terminology"
+        }
+      + tags_all            = {
+          + "Name"    = "transcribe-chardon-aws-vocabulary"
+          + "Project" = "transcribe-chardon"
+          + "Purpose" = "aws-terminology"
+        }
+      + vocabulary_file_uri = (known after apply)
+      + vocabulary_name     = "transcribe-chardon-aws-vocabulary"
+    }
+
+  # aws_transcribe_vocabulary.spanish_terms will be created
+  + resource "aws_transcribe_vocabulary" "spanish_terms" {
+      + arn                 = (known after apply)
+      + download_uri        = (known after apply)
+      + id                  = (known after apply)
+      + language_code       = "es-US"
+      + phrases             = [
+          + "Amazon-Web-Services",
+          + "instancias-E.C.-dos",
+          + "funciones-Lambda",
+          + "buckets-S.-tres",
+          + "logs-CloudWatch",
+        ]
+      + tags                = {
+          + "Language" = "spanish"
+          + "Name"     = "transcribe-chardon-spanish-vocabulary"
+          + "Project"  = "transcribe-chardon"
+        }
+      + tags_all            = {
+          + "Language" = "spanish"
+          + "Name"     = "transcribe-chardon-spanish-vocabulary"
+          + "Project"  = "transcribe-chardon"
+        }
+      + vocabulary_file_uri = (known after apply)
+      + vocabulary_name     = "transcribe-chardon-spanish-vocabulary"
+    }
+
+  # aws_transcribe_vocabulary_filter.sensitive_filter will be created
+  + resource "aws_transcribe_vocabulary_filter" "sensitive_filter" {
+      + arn                    = (known after apply)
+      + download_uri           = (known after apply)
+      + id                     = (known after apply)
+      + language_code          = "en-US"
+      + tags                   = {
+          + "Name"    = "transcribe-chardon-security-filter"
+          + "Project" = "transcribe-chardon"
+          + "Purpose" = "security-filtering"
+        }
+      + tags_all               = {
+          + "Name"    = "transcribe-chardon-security-filter"
+          + "Project" = "transcribe-chardon"
+          + "Purpose" = "security-filtering"
+        }
+      + vocabulary_filter_name = "transcribe-chardon-security-filter"
+      + words                  = [
+          + "password",
+          + "secret",
+          + "token",
+        ]
+    }
+
+  # aws_transcribe_vocabulary_filter.spanish_filter will be created
+  + resource "aws_transcribe_vocabulary_filter" "spanish_filter" {
+      + arn                    = (known after apply)
+      + download_uri           = (known after apply)
+      + id                     = (known after apply)
+      + language_code          = "es-US"
+      + tags                   = {
+          + "Language" = "spanish"
+          + "Name"     = "transcribe-chardon-spanish-filter"
+          + "Project"  = "transcribe-chardon"
+          + "Purpose"  = "filter"
+        }
+      + tags_all               = {
+          + "Language" = "spanish"
+          + "Name"     = "transcribe-chardon-spanish-filter"
+          + "Project"  = "transcribe-chardon"
+          + "Purpose"  = "filter"
+        }
+      + vocabulary_filter_name = "transcribe-chardon-spanish-filter"
+      + words                  = [
+          + "clave",
+          + "secreto",
+          + "token",
+          + "código",
+        ]
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + aws_region                     = "us-east-1"
+  + project_name                   = "transcribe-chardon"
+  + spanish_language_code          = "es-US"
+  + spanish_vocabulary_arn         = (known after apply)
+  + spanish_vocabulary_filter_arn  = (known after apply)
+  + spanish_vocabulary_filter_name = "transcribe-chardon-spanish-filter"
+  + spanish_vocabulary_name        = "transcribe-chardon-spanish-vocabulary"
+  + vocabulary_filter_name         = "transcribe-chardon-security-filter"
+  + vocabulary_name                = "transcribe-chardon-aws-vocabulary"

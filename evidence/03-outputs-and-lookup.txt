@@ -1,0 +1,23 @@
+$ terraform output
+aws_region = "us-east-1"
+project_name = "transcribe-chardon"
+spanish_language_code = "es-US"
+spanish_vocabulary_arn = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary/transcribe-chardon-spanish-vocabulary"
+spanish_vocabulary_filter_arn = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary-filter/transcribe-chardon-spanish-filter"
+spanish_vocabulary_filter_name = "transcribe-chardon-spanish-filter"
+spanish_vocabulary_name = "transcribe-chardon-spanish-vocabulary"
+vocabulary_filter_name = "transcribe-chardon-security-filter"
+vocabulary_name = "transcribe-chardon-aws-vocabulary"
+
+$ aws transcribe get-vocabulary --vocabulary-name transcribe-chardon-spanish-vocabulary
+{
+    "VocabularyName": "transcribe-chardon-spanish-vocabulary",
+    "LanguageCode": "es-US",
+    "VocabularyState": "READY"
+}
+
+$ aws transcribe get-vocabulary-filter --vocabulary-filter-name transcribe-chardon-spanish-filter
+{
+    "VocabularyFilterName": "transcribe-chardon-spanish-filter",
+    "LanguageCode": "es-US"
+}

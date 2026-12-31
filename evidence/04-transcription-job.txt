@@ -1,0 +1,20 @@
+Spoken text: Amazon Web Services ofrece instancias EC2, funciones Lambda, buckets S3 y logs CloudWatch. Durante la revisión de seguridad, la clave no debe aparecer en la transcripción. El secreto debe ocultarse. El token es confidencial y el código secreto no se comparte.
+make_bucket: transcribe-chardon-spanish-audio-1798726160
+upload: ./spanish-audio.mp3 to s3://transcribe-chardon-spanish-audio-1798726160/audio/spanish-audio.mp3
+IN_PROGRESS
+{
+    "Job": "transcribe-chardon-spanish-job-1798726160",
+    "Status": "COMPLETED",
+    "Language": "es-US",
+    "Settings": {
+        "VocabularyName": "transcribe-chardon-spanish-vocabulary",
+        "ChannelIdentification": false,
+        "ShowAlternatives": false,
+        "VocabularyFilterName": "transcribe-chardon-spanish-filter",
+        "VocabularyFilterMethod": "mask"
+    },
+    "FailureReason": null
+}
+Transcript:
+Amazon-Web-Services ofrece instancias sectos, funciones-Lambda, buckets S3 y logs-CloudWatch. Durante la revisión de seguridad, la *** no debe aparecer en la transcripción. El *** debe ocultarse. El *** es confidencial y el *** *** no se comparte.
+Deleted job transcribe-chardon-spanish-job-1798726160 and bucket transcribe-chardon-spanish-audio-1798726160

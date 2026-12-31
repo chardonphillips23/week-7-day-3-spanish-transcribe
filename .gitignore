@@ -1,0 +1,9 @@
+.DS_Store
+*.pem
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.zip
+*.mp3
+crash.log

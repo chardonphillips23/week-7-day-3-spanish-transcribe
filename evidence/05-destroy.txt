@@ -1,0 +1,149 @@
+$ terraform destroy
+aws_transcribe_vocabulary.aws_terms: Refreshing state... [id=transcribe-chardon-aws-vocabulary]
+aws_transcribe_vocabulary.spanish_terms: Refreshing state... [id=transcribe-chardon-spanish-vocabulary]
+aws_transcribe_vocabulary_filter.spanish_filter: Refreshing state... [id=transcribe-chardon-spanish-filter]
+aws_transcribe_vocabulary_filter.sensitive_filter: Refreshing state... [id=transcribe-chardon-security-filter]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_transcribe_vocabulary.aws_terms will be destroyed
+  - resource "aws_transcribe_vocabulary" "aws_terms" {
+      - arn             = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary/transcribe-chardon-aws-vocabulary" -> null
+      - download_uri    = "<signed URL removed>" -> null
+      - id              = "transcribe-chardon-aws-vocabulary" -> null
+      - language_code   = "en-US" -> null
+      - phrases         = [
+          - "Amazon-Web-Services",
+          - "EC-two-instances",
+          - "Lambda-functions",
+          - "S-three-buckets",
+          - "CloudWatch-logs",
+          - "Auto-Scaling-Groups",
+          - "Elastic-Load-Balancer",
+          - "RDS-database",
+          - "VPC-subnets",
+          - "IAM-roles",
+        ] -> null
+      - tags            = {
+          - "Name"    = "transcribe-chardon-aws-vocabulary"
+          - "Project" = "transcribe-chardon"
+          - "Purpose" = "aws-terminology"
+        } -> null
+      - tags_all        = {
+          - "Name"    = "transcribe-chardon-aws-vocabulary"
+          - "Project" = "transcribe-chardon"
+          - "Purpose" = "aws-terminology"
+        } -> null
+      - vocabulary_name = "transcribe-chardon-aws-vocabulary" -> null
+    }
+
+  # aws_transcribe_vocabulary.spanish_terms will be destroyed
+  - resource "aws_transcribe_vocabulary" "spanish_terms" {
+      - arn             = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary/transcribe-chardon-spanish-vocabulary" -> null
+      - download_uri    = "<signed URL removed>" -> null
+      - id              = "transcribe-chardon-spanish-vocabulary" -> null
+      - language_code   = "es-US" -> null
+      - phrases         = [
+          - "Amazon-Web-Services",
+          - "instancias",
+          - "E.C.-dos",
+          - "funciones-Lambda",
+          - "buckets-S.-tres",
+          - "logs-CloudWatch",
+        ] -> null
+      - tags            = {
+          - "Language" = "spanish"
+          - "Name"     = "transcribe-chardon-spanish-vocabulary"
+          - "Project"  = "transcribe-chardon"
+        } -> null
+      - tags_all        = {
+          - "Language" = "spanish"
+          - "Name"     = "transcribe-chardon-spanish-vocabulary"
+          - "Project"  = "transcribe-chardon"
+        } -> null
+      - vocabulary_name = "transcribe-chardon-spanish-vocabulary" -> null
+    }
+
+  # aws_transcribe_vocabulary_filter.sensitive_filter will be destroyed
+  - resource "aws_transcribe_vocabulary_filter" "sensitive_filter" {
+      - arn                    = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary-filter/transcribe-chardon-security-filter" -> null
+      - download_uri           = "<signed URL removed>" -> null
+      - id                     = "transcribe-chardon-security-filter" -> null
+      - language_code          = "en-US" -> null
+      - tags                   = {
+          - "Name"    = "transcribe-chardon-security-filter"
+          - "Project" = "transcribe-chardon"
+          - "Purpose" = "security-filtering"
+        } -> null
+      - tags_all               = {
+          - "Name"    = "transcribe-chardon-security-filter"
+          - "Project" = "transcribe-chardon"
+          - "Purpose" = "security-filtering"
+        } -> null
+      - vocabulary_filter_name = "transcribe-chardon-security-filter" -> null
+      - words                  = [
+          - "password",
+          - "secret",
+          - "token",
+        ] -> null
+    }
+
+  # aws_transcribe_vocabulary_filter.spanish_filter will be destroyed
+  - resource "aws_transcribe_vocabulary_filter" "spanish_filter" {
+      - arn                    = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary-filter/transcribe-chardon-spanish-filter" -> null
+      - download_uri           = "<signed URL removed>" -> null
+      - id                     = "transcribe-chardon-spanish-filter" -> null
+      - language_code          = "es-US" -> null
+      - tags                   = {
+          - "Language" = "spanish"
+          - "Name"     = "transcribe-chardon-spanish-filter"
+          - "Project"  = "transcribe-chardon"
+          - "Purpose"  = "filter"
+        } -> null
+      - tags_all               = {
+          - "Language" = "spanish"
+          - "Name"     = "transcribe-chardon-spanish-filter"
+          - "Project"  = "transcribe-chardon"
+          - "Purpose"  = "filter"
+        } -> null
+      - vocabulary_filter_name = "transcribe-chardon-spanish-filter" -> null
+      - words                  = [
+          - "clave",
+          - "secreto",
+          - "token",
+          - "código",
+        ] -> null
+    }
+
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - aws_region                     = "us-east-1" -> null
+  - project_name                   = "transcribe-chardon" -> null
+  - spanish_language_code          = "es-US" -> null
+  - spanish_vocabulary_arn         = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary/transcribe-chardon-spanish-vocabulary" -> null
+  - spanish_vocabulary_filter_arn  = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary-filter/transcribe-chardon-spanish-filter" -> null
+  - spanish_vocabulary_filter_name = "transcribe-chardon-spanish-filter" -> null
+  - spanish_vocabulary_name        = "transcribe-chardon-spanish-vocabulary" -> null
+  - vocabulary_filter_name         = "transcribe-chardon-security-filter" -> null
+  - vocabulary_name                = "transcribe-chardon-aws-vocabulary" -> null
+aws_transcribe_vocabulary_filter.sensitive_filter: Destroying... [id=transcribe-chardon-security-filter]
+aws_transcribe_vocabulary_filter.spanish_filter: Destroying... [id=transcribe-chardon-spanish-filter]
+aws_transcribe_vocabulary.aws_terms: Destroying... [id=transcribe-chardon-aws-vocabulary]
+aws_transcribe_vocabulary.spanish_terms: Destroying... [id=transcribe-chardon-spanish-vocabulary]
+aws_transcribe_vocabulary_filter.spanish_filter: Destruction complete after 1s
+aws_transcribe_vocabulary_filter.sensitive_filter: Destruction complete after 1s
+aws_transcribe_vocabulary.spanish_terms: Still destroying... [id=transcribe-chardon-spanish-vocabulary, 00m10s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still destroying... [id=transcribe-chardon-aws-vocabulary, 00m10s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still destroying... [id=transcribe-chardon-spanish-vocabulary, 00m20s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still destroying... [id=transcribe-chardon-aws-vocabulary, 00m20s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still destroying... [id=transcribe-chardon-aws-vocabulary, 00m30s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still destroying... [id=transcribe-chardon-spanish-vocabulary, 00m30s elapsed]
+aws_transcribe_vocabulary.aws_terms: Destruction complete after 32s
+aws_transcribe_vocabulary.spanish_terms: Destruction complete after 33s
+
+Destroy complete! Resources: 4 destroyed.

@@ -1,0 +1,99 @@
+$ terraform apply
+aws_transcribe_vocabulary_filter.sensitive_filter: Creating...
+aws_transcribe_vocabulary.aws_terms: Creating...
+aws_transcribe_vocabulary.spanish_terms: Creating...
+aws_transcribe_vocabulary_filter.spanish_filter: Creating...
+aws_transcribe_vocabulary_filter.spanish_filter: Creation complete after 2s [id=transcribe-chardon-spanish-filter]
+aws_transcribe_vocabulary_filter.sensitive_filter: Creation complete after 2s [id=transcribe-chardon-security-filter]
+aws_transcribe_vocabulary.aws_terms: Still creating... [00m10s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [00m10s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [00m20s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still creating... [00m20s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still creating... [00m30s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [00m30s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still creating... [00m40s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [00m40s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [00m50s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still creating... [00m50s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still creating... [01m00s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [01m00s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [01m10s elapsed]
+aws_transcribe_vocabulary.aws_terms: Still creating... [01m10s elapsed]
+aws_transcribe_vocabulary.aws_terms: Creation complete after 1m18s [id=transcribe-chardon-aws-vocabulary]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [01m20s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [01m30s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still creating... [01m40s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Creation complete after 1m49s [id=transcribe-chardon-spanish-vocabulary]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+aws_region = "us-east-1"
+project_name = "transcribe-chardon"
+spanish_language_code = "es-US"
+spanish_vocabulary_arn = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary/transcribe-chardon-spanish-vocabulary"
+spanish_vocabulary_filter_arn = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary-filter/transcribe-chardon-spanish-filter"
+spanish_vocabulary_filter_name = "transcribe-chardon-spanish-filter"
+spanish_vocabulary_name = "transcribe-chardon-spanish-vocabulary"
+vocabulary_filter_name = "transcribe-chardon-security-filter"
+vocabulary_name = "transcribe-chardon-aws-vocabulary"
+
+$ terraform apply   # second try: EC2 as its own phrase
+aws_transcribe_vocabulary_filter.sensitive_filter: Refreshing state... [id=transcribe-chardon-security-filter]
+aws_transcribe_vocabulary_filter.spanish_filter: Refreshing state... [id=transcribe-chardon-spanish-filter]
+aws_transcribe_vocabulary.spanish_terms: Refreshing state... [id=transcribe-chardon-spanish-vocabulary]
+aws_transcribe_vocabulary.aws_terms: Refreshing state... [id=transcribe-chardon-aws-vocabulary]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_transcribe_vocabulary.spanish_terms will be updated in-place
+  ~ resource "aws_transcribe_vocabulary" "spanish_terms" {
+        id              = "transcribe-chardon-spanish-vocabulary"
+      ~ phrases         = [
+            "Amazon-Web-Services",
+          - "instancias-E.C.-dos",
+          + "instancias",
+          + "E.C.-dos",
+            "funciones-Lambda",
+            # (2 unchanged elements hidden)
+        ]
+        tags            = {
+            "Language" = "spanish"
+            "Name"     = "transcribe-chardon-spanish-vocabulary"
+            "Project"  = "transcribe-chardon"
+        }
+        # (5 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+aws_transcribe_vocabulary.spanish_terms: Modifying... [id=transcribe-chardon-spanish-vocabulary]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 00m10s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 00m20s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 00m30s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 00m40s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 00m50s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 01m00s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 01m10s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 01m20s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 01m30s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Still modifying... [id=transcribe-chardon-spanish-vocabulary, 01m40s elapsed]
+aws_transcribe_vocabulary.spanish_terms: Modifications complete after 1m49s [id=transcribe-chardon-spanish-vocabulary]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+aws_region = "us-east-1"
+project_name = "transcribe-chardon"
+spanish_language_code = "es-US"
+spanish_vocabulary_arn = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary/transcribe-chardon-spanish-vocabulary"
+spanish_vocabulary_filter_arn = "arn:aws:transcribe:us-east-1:<account-id>:vocabulary-filter/transcribe-chardon-spanish-filter"
+spanish_vocabulary_filter_name = "transcribe-chardon-spanish-filter"
+spanish_vocabulary_name = "transcribe-chardon-spanish-vocabulary"
+vocabulary_filter_name = "transcribe-chardon-security-filter"
+vocabulary_name = "transcribe-chardon-aws-vocabulary"
